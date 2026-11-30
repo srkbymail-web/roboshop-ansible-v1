@@ -21,3 +21,10 @@
         name: mongod
         state: started
         enabled: yes   
+
+    # Ansible replace content in the file
+    - name: allow remote connections
+      replace:
+        path: /etc/mongod.conf
+        regexp: '127.0.0.1'
+        replace: '0.0.0.0'
