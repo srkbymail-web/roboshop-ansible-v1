@@ -20,7 +20,7 @@
           - "Roboshop-{{ item }}"
         region: us-east-1
       loop: "{{ instances }}"
-      when: action == "create"
+      when: component_action == "create"
       register: ec2_output
 
 #    - name: print ec2 creation output
@@ -38,7 +38,7 @@
         overwrite: true
       loop: "{{ ec2_output.results }}"
       when:
-        action=="create"
+        component_action=="create"
 
     - name: delete R53 records
       amazon.aws.route53:
@@ -48,7 +48,7 @@
         ttl: 1
         type: A
       loop: "{{ instances }}"
-      when: action == "delete"
+      when: component_action == "delete"
 
     - name: delete ec2 instances
       amazon.aws.ec2_instance:
@@ -57,5 +57,5 @@
         region: us-east-1
         wait: false
       loop: "{{ instances }}"
-      when: action == "delete"    
+      when: component_action == "delete"    
 
