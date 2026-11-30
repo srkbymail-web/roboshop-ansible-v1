@@ -4,4 +4,4 @@
   tasks:
     - name: configuring mongoDB
       debug:
-        msg:"configuring mongodb server"
+        msg: "configuring mongodb server"
