@@ -6,7 +6,7 @@
     instances: ["mongoDB", "Redis", "mysql", "RabitMQ"]
     # ["catalogue", "user", "cart", "shipping", "payment", "frontend"]
     action: create
-    domain_name: daw93s.store
+    domain_name: daws93s.store
     ami_id: ami-0055977a6e828a4f4
 
   tasks:
