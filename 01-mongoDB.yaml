@@ -1,5 +1,7 @@
 - name: configure mongodb server
-  hosts: mongodb
+  hosts: mongoDB
   become: yes
   tasks:
-    - name:
+    - name: configuring mongoDB
+      debug:
+        msg:"configuring mongodb server"
