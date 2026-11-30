@@ -34,3 +34,6 @@
       service:
         name: mongod
         state: started    
+
+    #now we can connect to mongoDb server and netstat -lntp 127.0.0.1 to '0.0.0.0'
+    
