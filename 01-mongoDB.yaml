@@ -2,6 +2,22 @@
   hosts: mongoDB
   become: yes
   tasks:
-    - name: configuring mongoDB
-      debug:
-        msg: "configuring mongodb server"
+    - name: copy mongo repo
+      copy:
+        src: mongo.repo
+        dest: /etc/yum.repos.d/mongo.repo
+    # - name: test the inventory variables
+    #   debug:
+    #     msg: "{{app_name}}"    
+
+    - name: install mongoDB server
+      package:
+        name: mongoDB-org
+        state: present
+
+    # Ansible start service module
+    - name: start and enable mongoDB
+      service:
+        name: mongoDB
+        state: started
+        enabled: yes   
