@@ -1,25 +1,26 @@
 - name: create ec2 instances and route53 records
   hosts: local
-  connection : local
-  vars: 
-  instances: ["mongodb", "redis", "mysql", "rabbitmq"]
-  # ["catalogue", "user", "cart", "shipping", "payment", "frontend"]
-  action: create
-  domain_name: daws93s.store
-  ami-id: ami-0055977a6e828a4f4
-  tasks:
-  - name: create ec2 instances #search for ansible ec2 instance creation
-    amazon.aws.ec2_instance: 
-      name: "roboshop{{item}}"
-      instance_type: t3.micro
-      image_id: "{{ami_id}}"
-      security_groups: 
-      - roboshop-common
-      - "roboshop-{{item}}"
-      region: us-east-1
+  connection: local
 
-    loop: "{{instances}}"
-    when: action==create
+  vars:
+    instances: ["mongodb", "redis", "mysql", "rabbitmq"]
+    # ["catalogue", "user", "cart", "shipping", "payment", "frontend"]
+    action: create
+    domain_name: daw93s.store
+    ami_id: ami-0055977a6e828a4f4
+
+  tasks:
+    - name: create ec2 instances
+      amazon.aws.ec2_instance:
+        name: "roboshop{{ item }}"
+        instance_type: t3.micro
+        image_id: "{{ ami_id }}"
+        security_groups:
+          - roboshop-common
+          - "roboshop-{{ item }}"
+        region: us-east-1
+      loop: "{{ instances }}"
+      when: action == "create"
 
     
 
