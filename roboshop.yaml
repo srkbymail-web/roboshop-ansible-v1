@@ -3,7 +3,7 @@
   connection: local
 
   vars:
-    instances: ["mongoDB", "Redis", "mysql", "Rabbitmq"]
+    instances: ["mongoDB", "Redis", "mysql", "RabbitMQ"]
     # ["catalogue", "user", "cart", "shipping", "payment", "frontend"]
     action: create
     domain_name: daw93s.store
@@ -21,6 +21,11 @@
         region: us-east-1
       loop: "{{ instances }}"
       when: action == "create"
+      register: ec2_output
+
+    - name: print ec2 creation output
+      debug:
+        msg: "{{ ec2_output }}"
 
     
 
