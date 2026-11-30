@@ -12,7 +12,7 @@
 
     - name: install mongoDB server
       package:
-        name: mongoDB-org
+        name: mongodb-org
         state: present
 
     # Ansible start service module
