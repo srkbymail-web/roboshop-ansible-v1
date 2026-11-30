@@ -28,3 +28,9 @@
         path: /etc/mongod.conf
         regexp: '127.0.0.1'
         replace: '0.0.0.0'
+
+    # As we made config changes in config file it won't reflect in the target server until we refresh
+    - name: restart mongodb
+      service:
+        name: mongod
+        state: started    
