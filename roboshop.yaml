@@ -12,7 +12,7 @@
   tasks:
     - name: create ec2 instances
       amazon.aws.ec2_instance:
-        name: "roboshop{{ item }}"
+        name: "roboshop-{{ item }}"
         instance_type: t3.micro
         image_id: "{{ ami_id }}"
         security_groups:
@@ -53,7 +53,7 @@
     - name: delete ec2 instances
       amazon.aws.ec2_instance:
         state: absent
-        name: "roboshop{{ item }}"
+        name: "roboshop-{{ item }}"
         region: us-east-1
         wait: false
       loop: "{{ instances }}"
