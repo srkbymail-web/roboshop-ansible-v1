@@ -3,7 +3,7 @@
   connection: local
 
   vars:
-    instances: ["mongoDB", "Redis", "mysql", "RabitMQ"]
+    instances: ["mongoDB", "Redis", "mysql", "RabbitMQ"]
     # ["catalogue", "user", "cart", "shipping", "payment", "frontend"]
     component_action: create
     domain_name: daws93s.store
