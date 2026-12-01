@@ -1,5 +1,5 @@
 - name: configure redis server
-  hosts: redis
+  hosts: Redis
   become: yes
   tasks:
       #As we don't have any module to enable
