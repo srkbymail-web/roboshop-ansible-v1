@@ -11,6 +11,7 @@
           - maven
           - java-25-openjdk-devel
           - maven-openjdk25 # Installing this so that no need to set JAVA_HOME again
+          - mysql
         state: present
 
     # - name: find java25 path
@@ -63,8 +64,21 @@
         src: /tmp/shipping.zip
         dest: /app
         remote_src: yes
-        
+
     - name: build shipping
       command: mvn clean package
       args:
         chdir: /app
+
+    - name: move shipping jar file
+      command: mv target/shipping.jar shipping.jar
+      args:
+        chdir: /app
+
+    - name: check cities data exist or not
+      command: mysql -h "{{ mysql_host }}" -u root -p{{ mysql_root_password }} -N -B -e "SELECT COUNT(*) FROM cities.cities;"
+      register: cities_count  
+
+    - name: print cities_count
+      debug:
+        msg: "{{ cities_count }}"        
