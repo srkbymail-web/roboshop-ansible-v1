@@ -1,6 +1,7 @@
 - name: configure cart server
   hosts: cart
   become: yes
+  app_version: v4
   tasks:
     - name: disable default nodejs
       command: dnf module disable nodejs -y
