@@ -2,7 +2,7 @@
   hosts: cart
   become: yes
   vars:
-  app_version: v4
+    app_version: v4
   tasks:
     - name: disable default nodejs
       command: dnf module disable nodejs -y
@@ -41,7 +41,7 @@
 
     - name: download cart application
       get_url:
-        url: https://raw.githubcartcontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/cart-{{app_version}}.zip
+        url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/cart-{{app_version}}.zip
         dest: /tmp/cart.zip 
     
     - name: unzip cart
