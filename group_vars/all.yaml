@@ -1,3 +1,4 @@
 ansible_user: ec2-user
 ansible_password: DevOps321
 mongodb_host: mongoDB.daws93s.store
+redis_host: Redis.daws93s.store
