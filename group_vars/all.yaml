@@ -9,6 +9,7 @@ user_host: user.daws93s.store
 cart_host: cart.daws93s.store
 shipping_host: shipping.daws93s.store
 payment_host: payment.daws93s.store
+frontend_host: frontend.daws93s.store
 mysql_root_password: Roboshop@1
 shipping_db_user: shipping
 shipping_db_password: Roboshop@1
