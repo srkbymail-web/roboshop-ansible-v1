@@ -12,3 +12,5 @@ payment_host: payment.daws93s.store
 mysql_root_password: Roboshop@1
 shipping_db_user: shipping
 shipping_db_password: Roboshop@1
+rabbitmq_user: roboshop
+rabbitmq_password: roboshop123
