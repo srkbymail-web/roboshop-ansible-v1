@@ -1,8 +1,7 @@
 - name: configure shipping server
   hosts: shipping
   become: yes
-  vars_files:
-    - all.yaml   # replace with your actual variables filename if different
+  
   tasks:
     - name: enable maven 3.9
       command: dnf module enable maven:3.9 -y
