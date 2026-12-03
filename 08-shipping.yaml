@@ -93,7 +93,7 @@
       tags: mysql
 
     - name: create app user in mysql
-      shell: mysql -h "{{ mysql_host }}" -u root -p{{ mysql_root_password }} < /app/db/user-data.sql
+      shell: mysql -h "{{ mysql_host }}" -u root -p{{ mysql_root_password }} < /app/db/app-user.sql
       tags: mysql
 
     - name: copy shipping service
