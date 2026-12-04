@@ -68,7 +68,6 @@
         record: "{{ domain_name }}"
         ttl: 1
         type: A
-      loop: "{{ instances }}"
       when: component_action == "delete" and item.item == "frontend"  
 
     - name: delete ec2 instances
